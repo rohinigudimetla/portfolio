@@ -36,6 +36,34 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
+    title: "Clove",
+    kind: "Personal project",
+    when: "2026",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "Flyway",
+      "React",
+      "AWS S3",
+    ],
+    links: [
+      { label: "clove.rohinigudimetla.com", href: "https://clove.rohinigudimetla.com" },
+      { label: "System design", href: "https://clove.rohinigudimetla.com/system-design/" },
+      { label: "GitHub", href: "https://github.com/rohinigudimetla/clove" },
+    ],
+    detail: [
+      "A self-hosted background job queue. Claiming a job is one statement, UPDATE ... FOR UPDATE SKIP LOCKED, which held 317 claims a second across four worker threads and handed each of 200 jobs to exactly one of them on a Testcontainers Postgres.",
+      "A worker announces itself with a heartbeat on its own schedule rather than its job's, so a long job is never mistaken for a dead worker. The 30 second threshold comes from a measured worst-case gap of 10.21 seconds. Killed mid-export, a worker's job was reclaimed and finished by a second instance.",
+      "Submitters declare a lane and lanes map to worker pools, so a 400,000-row export cannot sit in front of everything else. Light-lane pickup stayed at 0.93 seconds on average and 1.54 at its worst while that export ran.",
+      "That export writes 400,000 rows to an 18.4 MB CSV on S3 in 11.7 seconds, the mean of five runs with a standard deviation of 1.8, and reaches the client as a presigned URL.",
+      "The pool is sized from the measured 11.7 second mean service time rather than a number picked in advance. A second worker is what lets two exports submitted together both start rather than one waiting.",
+      "A handler registry dispatches per job type and the engine never looks inside a payload, so adopting a new job type means adding a handler, not editing the queue.",
+      "Decisions are written up in MADR format, each one recording the options that were on the table and the trade-off that settled it.",
+    ],
+  },
+  {
     title: "Pocket Library",
     kind: "Personal project",
     when: "2026",

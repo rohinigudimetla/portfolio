@@ -59,21 +59,30 @@ export default function Work() {
       <Grain />
       <Voronoi cell={210} opacity={0.26} className="z-[1]" />
 
-      {/* Small, in the margin. Not a hero. */}
-      <img
-        src="/teacup.webp"
-        alt=""
-        aria-hidden="true"
-        width={310}
-        height={310}
-        className="pointer-events-none absolute right-[6vw] bottom-[5vh] z-40 w-[clamp(88px,13vw,178px)] select-none"
-        style={{ transform: "rotate(3deg)" }}
-      />
-
       <div className="relative z-10 flex h-full flex-col justify-center px-[7vw] pt-[13vh] pb-[7vh] sm:px-[6vw]">
-        <p className="t-meta mb-8 sm:mb-12" style={{ color: "var(--color-ember)" }}>
-          Selected work
-        </p>
+        {/* The cup sits on the first rule, like a cup on a shelf.
+            It used to hang in the leaf's bottom-right corner, which was clear
+            only while the list was short: a fourth row brought the last one
+            down into that corner, where the right-aligned year sits on wide
+            screens, and the cup covered it. Anchored to this row instead, its
+            base rests on the rule and it rises into the margin above, so it
+            takes no height from the list and cannot reach a row however many
+            there are. Sized by height as well as width, because that margin
+            is what limits it, and left out on screens too short to have one. */}
+        <div className="relative mb-8 sm:mb-12">
+          <p className="t-meta" style={{ color: "var(--color-ember)" }}>
+            Selected work
+          </p>
+          <img
+            src="/teacup.webp"
+            alt=""
+            aria-hidden="true"
+            width={310}
+            height={310}
+            className="pointer-events-none absolute right-0 -bottom-8 z-40 w-[clamp(64px,min(17vw,13vh),170px)] select-none sm:-bottom-12 [@media(max-height:690px)]:hidden"
+            style={{ transform: "rotate(3deg)" }}
+          />
+        </div>
 
         <ul className="w-full">
           {entries.map((e) => (
